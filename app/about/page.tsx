@@ -8,10 +8,15 @@ export default function AboutPage() {
                 <div className="max-w-4xl mx-auto">
                     <h1 className="heading-xl mb-8">Built on Trust, Delivered with Precision.</h1>
 
-                    <div className="aspect-video bg-slate-100 rounded-2xl overflow-hidden mb-12 relative">
-                        <div className="absolute inset-0 flex items-center justify-center text-slate-400 bg-slate-200">
-                            Team / Owner Photo Placeholder
-                        </div>
+                    <div className="aspect-video bg-slate-100 rounded-2xl overflow-hidden mb-12 relative shadow-lg">
+                        <Image
+                            src="/images/about-team.png"
+                            alt="Sainz Construction team - Professional construction experts in NYC"
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 1024px) 100vw, 896px"
+                            priority
+                        />
                     </div>
 
                     <div className="prose prose-lg prose-slate max-w-none">

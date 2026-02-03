@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 import { Button, cn } from "@/components/ui/Button";
@@ -9,6 +10,10 @@ import { Button, cn } from "@/components/ui/Button";
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const pathname = usePathname();
+
+    // Only homepage has dark hero background, all other pages need visible header
+    const isHomePage = pathname === "/";
 
     useEffect(() => {
         const handleScroll = () => {
@@ -22,7 +27,7 @@ export default function Header() {
         <header
             className={cn(
                 "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-                scrolled
+                scrolled || !isHomePage
                     ? "bg-white/95 backdrop-blur-md shadow-sm py-3"
                     : "bg-transparent py-5"
             )}
@@ -30,7 +35,7 @@ export default function Header() {
             <div className="container-wide flex items-center justify-between">
                 {/* Logo */}
                 <Link href="/" className="z-50 relative">
-                    <span className={cn("text-2xl font-bold tracking-tighter", scrolled ? "text-slate-900" : "text-slate-900 lg:text-white")}>
+                    <span className={cn("text-2xl font-bold tracking-tighter", (scrolled || !isHomePage) ? "text-slate-900" : "text-slate-900 lg:text-white")}>
                         Sainz<span className="font-light">Construction</span>
                     </span>
                 </Link>
@@ -43,7 +48,7 @@ export default function Header() {
                             href={item.href}
                             className={cn(
                                 "text-sm font-medium hover:text-brand-blue transition-colors",
-                                scrolled ? "text-slate-600" : "text-white/90 hover:text-white"
+                                (scrolled || !isHomePage) ? "text-slate-600" : "text-white/90 hover:text-white"
                             )}
                         >
                             {item.title}
@@ -53,12 +58,12 @@ export default function Header() {
 
                 {/* Desktop Actions */}
                 <div className="hidden lg:flex items-center gap-4">
-                    <Link href={`tel:${siteConfig.phone}`} className={cn("flex items-center gap-2 text-sm font-medium", scrolled ? "text-slate-900" : "text-white")}>
+                    <Link href={`tel:${siteConfig.phone}`} className={cn("flex items-center gap-2 text-sm font-medium", (scrolled || !isHomePage) ? "text-slate-900" : "text-white")}>
                         <Phone className="w-4 h-4" />
                         <span>{siteConfig.phone}</span>
                     </Link>
                     <Link href="/contact">
-                        <Button variant={scrolled ? "primary" : "secondary"} className={!scrolled ? "border-none" : ""}>Get a Free Estimate</Button>
+                        <Button variant={(scrolled || !isHomePage) ? "primary" : "secondary"} className={!(scrolled || !isHomePage) ? "border-none" : ""}>Get a Free Estimate</Button>
                     </Link>
                 </div>
 
@@ -71,12 +76,7 @@ export default function Header() {
                     {isOpen ? (
                         <X className="w-6 h-6 text-slate-900" />
                     ) : (
-                        <Menu className={cn("w-6 h-6", scrolled ? "text-slate-900" : "text-slate-900 lg:text-white")} />
-                        /* Note: Mobile background on Hero might be image, but usually on mobile we want readable header. 
-                           We'll make sure logo/icon is visible. If hero is dark, text-white works. 
-                           But on mobile, the background might be white if not overlapping hero perfectly. 
-                           Let's stick to slate-900 for mobile defaults to be safe unless we force a transparent header on mobile too.
-                        */
+                        <Menu className={cn("w-6 h-6", (scrolled || !isHomePage) ? "text-slate-900" : "text-slate-900 lg:text-white")} />
                     )}
                 </button>
 

@@ -3,6 +3,14 @@ import { siteConfig } from "@/lib/siteConfig";
 import { Button } from "@/components/ui/Button";
 import Image from "next/image";
 
+// Map service IDs to their corresponding images
+const serviceImages: Record<string, string> = {
+    "concrete": "/images/service-concrete.png",
+    "masonry": "/images/service-masonry.png",
+    "site-work": "/images/service-sitework.png",
+    "hardscaping": "/images/service-hardscaping.png",
+};
+
 export default function ServicesPage() {
     return (
         <div className="pt-24 pb-16">
@@ -18,10 +26,13 @@ export default function ServicesPage() {
                     {siteConfig.services.map((service, index) => (
                         <div key={service.id} className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 lg:gap-16 items-center`}>
                             <div className="flex-1 w-full aspect-[4/3] bg-slate-100 rounded-2xl overflow-hidden relative shadow-md">
-                                {/* Placeholder Image */}
-                                <div className="absolute inset-0 flex items-center justify-center bg-slate-200 text-slate-400">
-                                    Image for {service.title}
-                                </div>
+                                <Image
+                                    src={serviceImages[service.id]}
+                                    alt={`${service.title} - Professional construction work in NYC`}
+                                    fill
+                                    className="object-cover"
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                />
                             </div>
                             <div className="flex-1 space-y-6">
                                 <h2 className="text-3xl font-bold text-slate-900">{service.title}</h2>

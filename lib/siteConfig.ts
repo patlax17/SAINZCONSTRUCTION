@@ -1,8 +1,8 @@
 export const siteConfig = {
     businessName: "Sainz Construction",
     owner: "Brian Sainz",
-    phone: "(555) 000-0000", // TODO: Replace with real phone number
-    email: "info@sainzconstruction.com", // TODO: Replace with real email
+    phone: "(347) 372-7852",
+    email: "sainzconstruction1@gmail.com",
     location: "Staten Island & NYC",
     license: {
         nyc_hic: "Pending", // TODO: Replace with real license number

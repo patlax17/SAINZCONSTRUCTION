@@ -36,10 +36,26 @@ export default function MultiStepForm() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
-        // TODO: Connect to backend API
-        await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate API
-        setLoading(false);
-        setCompleted(true);
+
+        try {
+            const response = await fetch("/api/lead", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData),
+            });
+
+            if (response.ok) {
+                setCompleted(true);
+            } else {
+                console.error("Failed to submit lead");
+                alert("Something went wrong. Please try calling us directly at (347) 372-7852");
+            }
+        } catch (error) {
+            console.error("Error submitting form:", error);
+            alert("Something went wrong. Please try calling us directly at (347) 372-7852");
+        } finally {
+            setLoading(false);
+        }
     };
 
     if (completed) {

@@ -7,13 +7,13 @@ import { clsx } from "clsx";
 const CATEGORIES = ["All", "Concrete", "Masonry", "Sidewalk", "Hardscaping"];
 
 const PROJECTS = [
-    // Placeholders
-    { id: 1, title: "Driveway Resurfacing", category: "Concrete", image: "https://images.unsplash.com/photo-1596524430615-b46475ddff6e?auto=format&fit=crop&q=80&w=800", location: "Staten Island" },
-    { id: 2, title: "Brick Facade Repair", category: "Masonry", image: "https://images.unsplash.com/photo-1598424268045-8fbee9e02c6c?auto=format&fit=crop&q=80&w=800", location: "Brooklyn" },
-    { id: 3, title: "DOT Sidewalk Fix", category: "Sidewalk", image: "https://images.unsplash.com/photo-1517646331032-9e8563c520a1?auto=format&fit=crop&q=80&w=800", location: "Queens" },
-    { id: 4, title: "Paver Patio Installation", category: "Hardscaping", image: "https://images.unsplash.com/photo-1621252179027-94459d27d3ee?auto=format&fit=crop&q=80&w=800", location: "Staten Island" },
-    { id: 5, title: "Commercial Foundation", category: "Concrete", image: "https://images.unsplash.com/photo-1626260195026-c23f6e72c8d2?auto=format&fit=crop&q=80&w=800", location: "Newark" },
-    { id: 6, title: "Retaining Wall", category: "Masonry", image: "https://images.unsplash.com/photo-1591825729269-caeb344f6df2?auto=format&fit=crop&q=80&w=800", location: "Manhattan" },
+    // Using AI-generated images matching homepage style
+    { id: 1, title: "Driveway Resurfacing", category: "Concrete", image: "/images/driveway-after.png", location: "Staten Island" },
+    { id: 2, title: "Brick Facade Repair", category: "Masonry", image: "/images/service-masonry.png", location: "Brooklyn" },
+    { id: 3, title: "DOT Sidewalk Fix", category: "Sidewalk", image: "/images/dot-violation.png", location: "Queens" },
+    { id: 4, title: "Paver Patio Installation", category: "Hardscaping", image: "/images/service-hardscaping.png", location: "Staten Island" },
+    { id: 5, title: "Commercial Foundation", category: "Concrete", image: "/images/service-concrete.png", location: "Newark" },
+    { id: 6, title: "Retaining Wall", category: "Masonry", image: "/images/curb-after.png", location: "Manhattan" },
 ];
 
 export default function ProjectGallery() {
